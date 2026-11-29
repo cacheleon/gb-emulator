@@ -1,4 +1,5 @@
 #include <iostream>
+
 #include "core/cpu.hpp"
 
 int main() {

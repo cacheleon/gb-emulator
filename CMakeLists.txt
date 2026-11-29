@@ -11,4 +11,5 @@ add_executable(gb_emulator
         src/core/bus.hpp
         src/core/cpu.hpp
         src/core/main.cpp
-        src/core/cpu.cpp)
+        src/core/cpu.cpp
+        src/core/bytes.hpp)

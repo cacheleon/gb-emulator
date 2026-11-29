@@ -28,23 +28,27 @@ enum class Flag : std::uint8_t {
 };
 
 class Cpu {
-public:
-  Cpu() {
-    this->a_ = 0x00;
-    this->b_ = 0x00;
-    this->c_ = 0x00;
-    this->d_ = 0x00;
-    this->e_ = 0x00;
-    this->f_ = 0x00;
-    this->h_ = 0x00;
-    this->l_ = 0x00;
-    this->sp_ = 0x0000;
-    this->pc_ = 0x0000;
-  }
+ public:
+  Cpu() = default;
 
   [[nodiscard]] bool getFlag(Flag flag) const;
+  void setFlag(Flag flag, bool value);
 
-private:
-  std::uint8_t a_, b_, c_, d_, e_, f_, h_, l_;
-  std::uint16_t sp_, pc_;
+  [[nodiscard]] std::uint8_t getReg8(Reg8 reg) const;
+  void setReg8(Reg8 reg, std::uint8_t value);
+
+  [[nodiscard]] std::uint16_t getReg16(Reg16 reg) const;
+  void setReg16(Reg16 reg, std::uint16_t value);
+
+ private:
+  std::uint8_t a_ = 0x00;
+  std::uint8_t b_ = 0x00;
+  std::uint8_t c_ = 0x00;
+  std::uint8_t d_ = 0x00;
+  std::uint8_t e_ = 0x00;
+  std::uint8_t f_ = 0x00;
+  std::uint8_t h_ = 0x00;
+  std::uint8_t l_ = 0x00;
+  std::uint16_t sp_ = 0x0000;
+  std::uint16_t pc_ = 0x0000;
 };
