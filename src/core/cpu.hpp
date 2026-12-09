@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 
+#include "core/bytes.hpp"
+
 enum class Reg8 {
   A,
   B,
@@ -39,6 +41,22 @@ class Cpu {
 
   [[nodiscard]] std::uint16_t getReg16(Reg16 reg) const;
   void setReg16(Reg16 reg, std::uint16_t value);
+
+  [[nodiscard]] std::uint8_t fetch8() {
+    uint8_t const val = readRam(this->pc_);
+    this->pc_ += 1;
+    return val;
+  }
+
+  [[nodiscard]] std::uint16_t fetch16() {
+    uint8_t const low = fetch8();
+    uint8_t const high = fetch8();
+    uint16_t const val = bytes::mergeBytes(high, low);
+    return val;
+  }
+
+  [[nodiscard]] uint8_t readRam(uint16_t addr) { return 0; }  // TODO!!
+  void writeRam(uint16_t addr, uint8_t val) {}                // TODO!!
 
  private:
   std::uint8_t a_ = 0x00;
