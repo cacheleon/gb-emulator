@@ -1,0 +1,11 @@
+# clangd settings for this project (Neovim's C++ language server).
+CompileFlags:
+  # Use the exact flags CMake compiles with (run `cmake --preset debug` once).
+  CompilationDatabase: build/debug
+Diagnostics:
+  UnusedIncludes: Strict    # warn about #includes you don't use
+  MissingIncludes: Strict   # warn when you rely on a header you didn't #include
+  ClangTidy:
+    # By default clangd skips clang-tidy checks it thinks are slow. This
+    # project is small, so run all of them.
+    FastCheckFilter: None
