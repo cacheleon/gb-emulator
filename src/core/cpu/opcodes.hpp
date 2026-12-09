@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <stdexcept>
 
-#include "core/cpu.hpp"
+#include "core/cpu/cpu.hpp"
 
 // An opcode handler executes one instruction and returns the cycles it took.
 using OpFn = std::uint8_t (*)(Cpu&);

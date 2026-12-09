@@ -1,8 +1,8 @@
-#include "core/cpu.hpp"
+#include "core/cpu/cpu.hpp"
 #include <cstdint>
 #include <stdexcept>
 
-#include "bytes.hpp"
+#include "core/bytes.hpp"
 
 bool Cpu::getFlag(Flag flag) const {
   return (this->f_ & static_cast<std::uint8_t>(flag)) != 0;

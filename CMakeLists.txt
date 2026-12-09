@@ -14,8 +14,8 @@ option(GB_SANITIZE "Build with AddressSanitizer + UndefinedBehaviorSanitizer" OF
 option(GB_WERROR "Treat compiler warnings as errors" OFF)
 
 add_executable(gb_emulator
-        src/core/main.cpp
-        src/core/cpu.cpp)
+        src/main.cpp
+        src/core/cpu/cpu.cpp)
 
 # Prefer target_* commands over global include_directories(): they apply only
 # to this target, and PRIVATE/PUBLIC says who else inherits them.

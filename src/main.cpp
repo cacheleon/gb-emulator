@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "core/cpu.hpp"
+#include "core/cpu/cpu.hpp"
 
 int main() {
   Cpu cpu;
